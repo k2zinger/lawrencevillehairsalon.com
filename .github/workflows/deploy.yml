@@ -1,0 +1,77 @@
+name: Gemini Edit & Deploy to Cloudflare Workers
+
+on:
+  # 1. Normal deploys when you push to main
+  push:
+    branches: [main]
+
+  # 2. Manual prompt runs from the GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Prompt for Gemini to edit the site (leave blank to deploy only)"
+        required: false
+        type: string
+      commit_message:
+        description: "Optional commit message for Gemini's changes"
+        required: false
+        default: "chore: update site via Gemini CLI"
+        type: string
+
+concurrency:
+  group: "deploy-${{ github.ref }}"
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  edit-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Disabled by default for security (avoids leaving tokens on disk)
+          persist-credentials: false
+
+      # Run Gemini CLI only when triggered manually with a prompt
+      - name: Run Gemini CLI to update site
+        if: github.event_name == 'workflow_dispatch' && inputs.prompt != ''
+        uses: google-github-actions/run-gemini-cli@main
+        env:
+          USER_PROMPT: ${{ inputs.prompt }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            You are updating the static website for Lawrenceville Hair Salon (lawrencevillehairsalon.com).
+            Read GEMINI.md if present for repo guidelines.
+            Make only the changes requested below, keep HTML/CSS clean and mobile-friendly,
+            and do not touch .github/workflows/ or wrangler configuration unless explicitly asked.
+
+            Request:
+            ${{ inputs.prompt }}
+
+      # Commit & push Gemini's changes back to main (if any files changed)
+      - name: Commit and push Gemini changes
+        if: github.event_name == 'workflow_dispatch' && inputs.prompt != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_MSG: ${{ inputs.commit_message }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "$COMMIT_MSG [skip ci]"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          else
+            echo "No file changes detected from Gemini."
+          fi
+
+      # Deploy static assets to Cloudflare Workers
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
