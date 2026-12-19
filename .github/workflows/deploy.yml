@@ -22,6 +22,9 @@ on:
   issue_comment:
     types: [created]
 
+env:
+  GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.1-flash-lite' }}
+
 concurrency:
   group: "deploy-${{ github.ref }}"
   cancel-in-progress: false
@@ -45,31 +48,50 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          # Disabled by default for security (avoids leaving tokens on disk)
           persist-credentials: false
+
+      - name: Setup Node.js
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.prompt != '') ||
+          github.event_name == 'issue_comment'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Gemini CLI
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.prompt != '') ||
+          github.event_name == 'issue_comment'
+        run: npm install -g @google/gemini-cli
 
       # Run Gemini CLI when triggered manually with a prompt OR via an "@gemini-cli" issue comment
       - name: Run Gemini CLI to update site
         if: >-
           (github.event_name == 'workflow_dispatch' && inputs.prompt != '') ||
           github.event_name == 'issue_comment'
-        uses: google-github-actions/run-gemini-cli@main
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
+          EVENT_NAME: ${{ github.event_name }}
           INPUT_PROMPT: ${{ inputs.prompt }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           COMMENT_BODY: ${{ github.event.comment.body }}
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          prompt: |
-            You are updating the static website for Lawrenceville Hair Salon (lawrencevillehairsalon.com).
-            Read GEMINI.md if present for repo guidelines.
-            Make only the changes requested below, keep HTML/CSS clean and mobile-friendly,
-            and do not touch .github/workflows/ or wrangler configuration unless explicitly asked.
+        run: |
+          if [ "$EVENT_NAME" = "issue_comment" ]; then
+            TASK="Issue Title: $ISSUE_TITLE
+          Issue Details: $ISSUE_BODY
+          User Request: $COMMENT_BODY"
+          else
+            TASK="$INPUT_PROMPT"
+          fi
 
-            Request:
-            ${{ github.event_name == 'issue_comment' && format('Issue Title: {0}\nIssue Details: {1}\nUser Request: {2}', github.event.issue.title, github.event.issue.body, github.event.comment.body) || inputs.prompt }}
+          gemini -m "$GEMINI_MODEL" -y -p "You are updating the static website for Lawrenceville Hair Salon (lawrencevillehairsalon.com).
+          Read GEMINI.md if present for repo guidelines.
+          Make only the changes requested below, keep HTML/CSS clean and mobile-friendly,
+          and do not touch .github/workflows/ or wrangler configuration unless explicitly asked.
+
+          Request: $TASK"
 
       # Commit & push Gemini's changes back to main (if any files changed)
       - name: Commit and push Gemini changes
@@ -95,17 +117,4 @@ jobs:
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-      # Confirm completion on the Issue thread
-      - name: Reply on issue
-        if: github.event_name == 'issue_comment' && success()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: '✅ Changes applied, pushed to `main`, and deployed to Cloudflare Workers.'
-            });
+          accountId:
