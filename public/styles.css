@@ -3,10 +3,10 @@
   --bg-color: #faf8f5;
   --card-bg: #ffffff;
   --text-primary: #2c2926;
-  --text-secondary: #6b635b;
-  --accent-color: #b5835d;
-  --accent-hover: #9c6e4c;
-  --border-color: #e6e1db;
+  --text-secondary: #5c544d; /* Darkened slightly for higher contrast */
+  --accent-color: #9c6e4c;   /* Darkened slightly for WCAG contrast */
+  --accent-hover: #7d573b;
+  --border-color: #d9d2c9;   /* Darkened slightly for clear borders */
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --shadow: 0 4px 12px rgba(44, 41, 38, 0.05);
   --radius: 12px;
@@ -27,6 +27,27 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+/* Skip Link for Accessibility */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 1rem;
+  background: var(--accent-color);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  z-index: 2000;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 .container {
@@ -103,14 +124,14 @@ body {
 .hours-list {
   list-style: none;
   text-align: left;
-  max-width: 320px;
+  max-width: 340px;
   margin: 0 auto;
 }
 
 .hours-list li {
   display: flex;
   justify-content: space-between;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0;
   border-bottom: 1px solid var(--border-color);
   font-size: 0.95rem;
   color: var(--text-secondary);
@@ -150,7 +171,7 @@ body {
   margin-bottom: 0;
 }
 
-/* Buttons & CTA */
+/* Buttons & CTA (Min 44px height for touch targets) */
 .cta-buttons {
   display: flex;
   justify-content: center;
@@ -159,8 +180,11 @@ body {
 }
 
 .btn {
-  display: inline-block;
-  padding: 0.875rem 1.5rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.875rem 1.75rem;
   border-radius: 50px;
   font-weight: 600;
   text-decoration: none;
@@ -172,7 +196,7 @@ body {
   background-color: var(--accent-color);
   color: #ffffff;
   width: 100%;
-  max-width: 300px;
+  max-width: 320px;
 }
 
 .btn-primary:hover {
@@ -203,6 +227,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.625rem 1.25rem;
   border-radius: 50px;
   font-size: 0.9rem;
@@ -238,9 +263,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
   border-radius: 50px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--text-secondary);
@@ -345,6 +371,7 @@ body {
 
 .faq-question {
   padding: 1rem 1.25rem;
+  min-height: 48px;
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -395,14 +422,84 @@ body {
   text-decoration: underline;
 }
 
-/* Footer */
+/* Footer Polish */
 .site-footer {
   background: var(--card-bg);
   border-top: 1px solid var(--border-color);
-  padding: 1.5rem 0;
+  padding: 2.5rem 0 2rem;
   text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footer-nav {
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0;
+}
+
+.footer-links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+.footer-info {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-salon-name {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.footer-address {
+  color: var(--text-secondary);
+}
+
+.footer-phone a {
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-phone a:hover {
+  text-decoration: underline;
+}
+
+.footer-hours {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-copy {
   font-size: 0.85rem;
   color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
 }
 
 /* Mobile Sticky Bottom CTA Bar */
@@ -436,6 +533,7 @@ body {
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    min-height: 48px;
     padding: 0.75rem 1rem;
     border-radius: 50px;
     font-weight: 600;
@@ -466,6 +564,6 @@ body {
   }
 
   body {
-    padding-bottom: 5rem;
+    padding-bottom: 5.5rem;
   }
 }
