@@ -1,8 +1,17 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lawrencevillehairsalon",
   "compatibility_date": "2026-12-19",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "lawrencevillehairsalon.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.lawrencevillehairsalon.com",
+      "custom_domain": true
+    }
+  ]
 }
