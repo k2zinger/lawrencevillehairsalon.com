@@ -18,16 +18,29 @@ on:
         default: "chore: update site via Gemini CLI"
         type: string
 
+  # 3. Mobile-friendly trigger by commenting "@gemini-cli <instructions>" on any Issue
+  issue_comment:
+    types: [created]
+
 concurrency:
   group: "deploy-${{ github.ref }}"
   cancel-in-progress: false
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   edit-and-deploy:
+    # Allow normal pushes to main, but lock workflow_dispatch & issue_comment exclusively to ALLOWED_USER
+    if: >-
+      github.event_name == 'push' ||
+      (vars.ALLOWED_USER != '' &&
+      github.actor == vars.ALLOWED_USER &&
+      (github.event_name == 'workflow_dispatch' ||
+      (!github.event.issue.pull_request && contains(github.event.comment.body, '@gemini-cli'))))
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,13 +48,18 @@ jobs:
           # Disabled by default for security (avoids leaving tokens on disk)
           persist-credentials: false
 
-      # Run Gemini CLI only when triggered manually with a prompt
+      # Run Gemini CLI when triggered manually with a prompt OR via an "@gemini-cli" issue comment
       - name: Run Gemini CLI to update site
-        if: github.event_name == 'workflow_dispatch' && inputs.prompt != ''
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.prompt != '') ||
+          github.event_name == 'issue_comment'
         uses: google-github-actions/run-gemini-cli@main
         env:
-          USER_PROMPT: ${{ inputs.prompt }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
+          INPUT_PROMPT: ${{ inputs.prompt }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
@@ -51,14 +69,16 @@ jobs:
             and do not touch .github/workflows/ or wrangler configuration unless explicitly asked.
 
             Request:
-            ${{ inputs.prompt }}
+            ${{ github.event_name == 'issue_comment' && format('Issue Title: {0}\nIssue Details: {1}\nUser Request: {2}', github.event.issue.title, github.event.issue.body, github.event.comment.body) || inputs.prompt }}
 
       # Commit & push Gemini's changes back to main (if any files changed)
       - name: Commit and push Gemini changes
-        if: github.event_name == 'workflow_dispatch' && inputs.prompt != ''
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.prompt != '') ||
+          github.event_name == 'issue_comment'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COMMIT_MSG: ${{ inputs.commit_message }}
+          COMMIT_MSG: ${{ inputs.commit_message || 'chore: update site via Gemini CLI' }}
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
@@ -76,3 +96,16 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Confirm completion on the Issue thread
+      - name: Reply on issue
+        if: github.event_name == 'issue_comment' && success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '✅ Changes applied, pushed to `main`, and deployed to Cloudflare Workers.'
+            });
