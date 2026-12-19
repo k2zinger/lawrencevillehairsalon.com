@@ -41,6 +41,7 @@ jobs:
         uses: google-github-actions/run-gemini-cli@main
         env:
           USER_PROMPT: ${{ inputs.prompt }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           prompt: |
