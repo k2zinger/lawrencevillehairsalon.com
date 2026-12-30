@@ -138,20 +138,7 @@
       <section class="card gallery-card" id="gallery">
         <h2>Haircut Gallery</h2>
         <p>Explore recent haircuts and styling by our expert team. Tap any photo to view larger.</p>
-        <div class="gallery-grid">
-          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 1">
-            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-400,f-auto,q-80" alt="Professional hair styling and haircut at Lawrenceville Hair Salon" loading="lazy">
-          </a>
-          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 2">
-            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-400,f-auto,q-80" alt="Fresh fade and haircut style by Lawrenceville Hair Salon" loading="lazy">
-          </a>
-          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 3">
-            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-400,f-auto,q-80" alt="Men's haircut and beard grooming at Lawrenceville Hair Salon" loading="lazy">
-          </a>
-          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 4">
-            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-400,f-auto,q-80" alt="Clean haircut and styling work at Lawrenceville Hair Salon" loading="lazy">
-          </a>
-        </div>
+        <div class="gallery-grid"></div>
       </section>
 
       <!-- Hours Section -->
@@ -288,6 +275,47 @@
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
       const closeBtn = document.querySelector('.lightbox-close');
+      const galleryGrid = document.querySelector('.gallery-grid');
+
+      // Full Haircut Gallery image array in memory
+      let galleryImages = [
+        {
+          href: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-1200,f-auto,q-85",
+          src: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-400,f-auto,q-80",
+          alt: "Professional hair styling and haircut at Lawrenceville Hair Salon"
+        },
+        {
+          href: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-1200,f-auto,q-85",
+          src: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-400,f-auto,q-80",
+          alt: "Fresh fade and haircut style by Lawrenceville Hair Salon"
+        },
+        {
+          href: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-1200,f-auto,q-85",
+          src: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-400,f-auto,q-80",
+          alt: "Men's haircut and beard grooming at Lawrenceville Hair Salon"
+        },
+        {
+          href: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-1200,f-auto,q-85",
+          src: "https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-400,f-auto,q-80",
+          alt: "Clean haircut and styling work at Lawrenceville Hair Salon"
+        }
+      ];
+
+      // Fisher-Yates shuffle algorithm
+      for (let i = galleryImages.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [galleryImages[i], galleryImages[j]] = [galleryImages[j], galleryImages[i]];
+      }
+
+      // Render the first 4 images in the grid
+      if (galleryGrid) {
+        galleryGrid.innerHTML = galleryImages.slice(0, 4).map((item, index) => `
+          <a href="${item.href}" class="gallery-item" aria-label="View larger haircut photo ${index + 1}">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy">
+          </a>
+        `).join('');
+      }
+
       const galleryLinks = document.querySelectorAll('.gallery-item');
 
       galleryLinks.forEach(link => {
