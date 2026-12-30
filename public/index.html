@@ -312,4 +312,215 @@
       </section>
 
       <!-- Social Links -->
-      <section class="card social-
+      <section class="card social-card" id="social">
+        <h2>Follow Us</h2>
+        <p>See our latest cuts, color, and transformations</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/lawrencevillehairsalon/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Visit Lawrenceville Hair Salon on Instagram (opens in new tab)">
+            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            Instagram
+          </a>
+          <a href="https://www.tiktok.com/@lawrencevillehairsalon" target="_blank" rel="noopener noreferrer" class="social-btn tiktok" aria-label="Visit Lawrenceville Hair Salon on TikTok (opens in new tab)">
+            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            TikTok
+          </a>
+          <a href="https://www.facebook.com/lawrencevillehairsalon/" target="_blank" rel="noopener noreferrer" class="social-btn facebook" aria-label="Visit Lawrenceville Hair Salon on Facebook (opens in new tab)">
+            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            Facebook
+          </a>
+        </div>
+        <div class="reviews-wrapper">
+          <a href="https://maps.app.goo.gl/UJmZTJoFbvcNskZG9?g_st=ic" target="_blank" rel="noopener noreferrer" class="reviews-btn" aria-label="Leave a Google Review for Lawrenceville Hair Salon (opens in new tab)">
+            <svg class="social-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Leave a Google Review
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#social">Social</a></li>
+        </ul>
+      </nav>
+      <div class="footer-info">
+        <p class="footer-salon-name"><strong>Lawrenceville Hair Salon</strong></p>
+        <p class="footer-address">1190 Five Forks Trickum Rd SW Ste 2, Lawrenceville, GA 30046</p>
+        <p class="footer-phone"><a href="tel:+16782435959" aria-label="Call Lawrenceville Hair Salon at (678) 243-5959">(678) 243-5959</a></p>
+        <p class="footer-hours">Mon–Sat: 10:00 AM – 6:30 PM | Sun: 11:30 AM – 5:30 PM</p>
+      </div>
+      <p class="footer-copy">&copy; 2026 Lawrenceville Hair Salon. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA Bar -->
+  <div class="mobile-sticky-bar" aria-label="Quick Actions">
+    <div class="mobile-sticky-container">
+      <a href="tel:+16782435959" class="mobile-cta-btn call-btn" aria-label="Call Lawrenceville Hair Salon at (678) 243-5959">📞 Call Now</a>
+      <a href="https://maps.app.goo.gl/UJmZTJoFbvcNskZG9?g_st=ic" target="_blank" rel="noopener noreferrer" class="mobile-cta-btn directions-btn" aria-label="Get directions to Lawrenceville Hair Salon on Google Maps (opens in new tab)">📍 Directions</a>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image lightbox">
+    <button type="button" class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Enlarged haircut photo">
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&#10095;</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const closeBtn = document.querySelector('.lightbox-close');
+      const prevBtn = document.querySelector('.lightbox-prev');
+      const nextBtn = document.querySelector('.lightbox-next');
+      const galleryGrid = document.querySelector('.gallery-grid');
+
+      const baseUrl = 'https://ik.imagekit.io/lawrencevillehair/gallery/';
+      const files = [
+        { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg', alt: 'Professional hair styling and haircut at Lawrenceville Hair Salon' },
+        { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg', alt: 'Fresh fade and haircut style by Lawrenceville Hair Salon' },
+        { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg', alt: "Men's haircut and beard grooming at Lawrenceville Hair Salon" },
+        { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg', alt: 'Clean haircut and styling work at Lawrenceville Hair Salon' },
+        { file: 'IMG_7917_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_7917_still.jpeg', alt: 'Expert hair styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_7930.jpeg', alt: 'Fresh haircut and grooming at Lawrenceville Hair Salon' },
+        { file: 'IMG_7973_still-2.jpeg', alt: 'Modern hair styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_7973_still.jpeg', alt: 'Precision haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8002.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8003.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8005.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8019.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8021.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8032.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8033.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8034.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8077_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_8077_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_9514.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_9515.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_9516.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+        { file: 'IMG_9518.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' }
+      ];
+
+      let galleryImages = files.map((item) => ({
+        href: `${baseUrl}${item.file}?tr=w-1200,f-auto,q-85`,
+        src: `${baseUrl}${item.file}?tr=w-500,f-auto,q-80`,
+        alt: item.alt
+      }));
+
+      // Fisher-Yates shuffle algorithm
+      for (let i = galleryImages.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [galleryImages[i], galleryImages[j]] = [galleryImages[j], galleryImages[i]];
+      }
+
+      let currentIndex = 0;
+
+      function preloadAdjacent(idx) {
+        [-1, 1].forEach((offset) => {
+          const wrapped = (idx + offset + galleryImages.length) % galleryImages.length;
+          const img = new Image();
+          img.src = galleryImages[wrapped].href;
+        });
+      }
+
+      function renderLightboxImage(idx) {
+        currentIndex = (idx + galleryImages.length) % galleryImages.length;
+        const item = galleryImages[currentIndex];
+        lightboxImg.src = item.href;
+        lightboxImg.alt = item.alt;
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+        }
+        preloadAdjacent(currentIndex);
+      }
+
+      function openLightbox(idx) {
+        renderLightboxImage(idx);
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      // Render the first 4 shuffled images in the grid
+      if (galleryGrid) {
+        galleryGrid.innerHTML = galleryImages.slice(0, 4).map((item, index) => `
+          <a href="${item.href}" class="gallery-item" data-index="${index}" aria-label="View larger haircut photo ${index + 1}">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy">
+          </a>
+        `).join('');
+
+        galleryGrid.querySelectorAll('.gallery-item').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const idx = Number(link.dataset.index) || 0;
+            openLightbox(idx);
+          });
+        });
+      }
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLightboxImage(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLightboxImage(currentIndex + 1);
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowRight') renderLightboxImage(currentIndex + 1);
+        else if (e.key === 'ArrowLeft') renderLightboxImage(currentIndex - 1);
+      });
+
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) renderLightboxImage(currentIndex + 1);
+          else renderLightboxImage(currentIndex - 1);
+        }
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
