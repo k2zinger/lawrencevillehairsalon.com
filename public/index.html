@@ -134,6 +134,26 @@
         <p class="services-note">Walk-Ins & Appointments Welcome — call <a href="tel:+16782435959" aria-label="Call Lawrenceville Hair Salon at (678) 243-5959">(678) 243-5959</a> for pricing and availability.</p>
       </section>
 
+      <!-- Haircut Gallery Section -->
+      <section class="card gallery-card" id="gallery">
+        <h2>Haircut Gallery</h2>
+        <p>Explore recent haircuts and styling by our expert team. Tap any photo to view larger.</p>
+        <div class="gallery-grid">
+          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 1">
+            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg?tr=w-400,f-auto,q-80" alt="Professional hair styling and haircut at Lawrenceville Hair Salon" loading="lazy">
+          </a>
+          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 2">
+            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg?tr=w-400,f-auto,q-80" alt="Fresh fade and haircut style by Lawrenceville Hair Salon" loading="lazy">
+          </a>
+          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 3">
+            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg?tr=w-400,f-auto,q-80" alt="Men's haircut and beard grooming at Lawrenceville Hair Salon" loading="lazy">
+          </a>
+          <a href="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-1200,f-auto,q-85" class="gallery-item" aria-label="View larger haircut photo 4">
+            <img src="https://ik.imagekit.io/lawrencevillehair/gallery/copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg?tr=w-400,f-auto,q-80" alt="Clean haircut and styling work at Lawrenceville Hair Salon" loading="lazy">
+          </a>
+        </div>
+      </section>
+
       <!-- Hours Section -->
       <section class="card" id="hours">
         <h2>Hours</h2>
@@ -231,6 +251,7 @@
       <nav class="footer-nav" aria-label="Footer Navigation">
         <ul class="footer-links">
           <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#location">Location</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#social">Social</a></li>
@@ -253,5 +274,55 @@
       <a href="https://maps.app.goo.gl/UJmZTJoFbvcNskZG9?g_st=ic" target="_blank" rel="noopener noreferrer" class="mobile-cta-btn directions-btn" aria-label="Get directions to Lawrenceville Hair Salon on Google Maps (opens in new tab)">📍 Directions</a>
     </div>
   </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image lightbox">
+    <button type="button" class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Enlarged haircut photo">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeBtn = document.querySelector('.lightbox-close');
+      const galleryLinks = document.querySelectorAll('.gallery-item');
+
+      galleryLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const href = link.getAttribute('href');
+          const img = link.querySelector('img');
+          lightboxImg.src = href;
+          lightboxImg.alt = img ? img.alt : 'Enlarged photo';
+          lightbox.classList.add('active');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      };
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
