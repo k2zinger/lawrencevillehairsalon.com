@@ -14,6 +14,7 @@
   <meta property="og:description" content="Professional hair care services in Lawrenceville, GA. Call (678) 243-5959 to book.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lawrencevillehairsalon.com">
+  <meta property="og:image" content="https://ik.imagekit.io/lawrencevillehair/images/IMG_2335_tyjwDSEaI.jpeg?tr=w-1200,f-auto,q-85">
 
   <!-- Structured Data: HairSalon -->
   <script type="application/ld+json">
@@ -21,7 +22,7 @@
     "@context": "https://schema.org",
     "@type": "HairSalon",
     "name": "Lawrenceville Hair Salon",
-    "image": "https://lawrencevillehairsalon.com/images/logo.jpg",
+    "image": "https://ik.imagekit.io/lawrencevillehair/images/IMG_2335_tyjwDSEaI.jpeg?tr=w-1200,f-auto,q-85",
     "url": "https://lawrencevillehairsalon.com",
     "telephone": "+16782435959",
     "address": {
@@ -294,7 +295,7 @@
         if (!galleryGrid) return;
 
         const baseUrl = 'https://ik.imagekit.io/lawrencevillehair/gallery/';
-        const files = [
+        const rawFiles = [
           { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg', alt: 'Professional hair styling and haircut at Lawrenceville Hair Salon' },
           { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg', alt: 'Fresh fade and haircut style by Lawrenceville Hair Salon' },
           { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg', alt: "Men's haircut and beard grooming at Lawrenceville Hair Salon" },
@@ -370,19 +371,28 @@
           { file: 'copy_E31B435D-0859-4466-A880-A5B530E2D01C_still-4.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'copy_E31B435D-0859-4466-A880-A5B530E2D01C_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'copy_E8659378-599A-482A-8A46-FF887135CBA2_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
-          { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still.jpeg', alt: 'Professional hair styling and haircut at Lawrenceville Hair Salon' },
-          { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-2.jpeg', alt: 'Fresh fade and haircut style by Lawrenceville Hair Salon' },
-          { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-3.jpeg', alt: "Men's haircut and beard grooming at Lawrenceville Hair Salon" },
-          { file: 'copy_1243D5EE-B924-4688-8124-2778A7FABD24_still-4.jpeg', alt: 'Clean haircut and styling work at Lawrenceville Hair Salon' },
-          { file: 'copy_246E3A0C-DE02-4011-84DF-BA89ADA0A0D9_still-2.jpeg', alt: 'Haircut and styling showcase at Lawrenceville Hair Salon' },
-          { file: 'copy_246E3A0C-DE02-4011-84DF-BA89ADA0A0D9_still-3.jpeg', alt: 'Fresh cut and finish at Lawrenceville Hair Salon' },
-          { file: 'copy_246E3A0C-DE02-4011-84DF-BA89ADA0A0D9_still.jpeg', alt: 'Salon styling work at Lawrenceville Hair Salon' },
-          { file: 'copy_7938F03D-5664-4189-B656-1E3F81CB3BDD_still.jpeg', alt: 'Precision haircut at Lawrenceville Hair Salon' },
+          { file: 'copy_17A36309-E31D-4A26-93BB-036222E7D903_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_17A36309-E31D-4A26-93BB-036222E7D903_still-3.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_17A36309-E31D-4A26-93BB-036222E7D903_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_4E240BA0-1233-477D-B4CB-7C1FFB8BD321_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_4E240BA0-1233-477D-B4CB-7C1FFB8BD321_still-3.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_4E240BA0-1233-477D-B4CB-7C1FFB8BD321_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_53C963DC-B3D1-4CC3-989A-088B009CCC8C_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_53C963DC-B3D1-4CC3-989A-088B009CCC8C_still-3.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_53C963DC-B3D1-4CC3-989A-088B009CCC8C_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_62018AA2-BBA7-4648-96AE-A4E1E88C4EAD_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_62018AA2-BBA7-4648-96AE-A4E1E88C4EAD_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_B8762B67-3E0C-4D5B-A8EC-A6DF28F15670_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_B8762B67-3E0C-4D5B-A8EC-A6DF28F15670_still-3.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_B8762B67-3E0C-4D5B-A8EC-A6DF28F15670_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_E95B06EF-845D-4811-9FFD-36E5A6F4BF85_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_E95B06EF-845D-4811-9FFD-36E5A6F4BF85_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_EFD7C826-E326-4DD8-9344-4B81565F020C_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_EFD7C826-E326-4DD8-9344-4B81565F020C_still-3.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
+          { file: 'copy_EFD7C826-E326-4DD8-9344-4B81565F020C_still.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_7917_still-2.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_7917_still.jpeg', alt: 'Expert hair styling at Lawrenceville Hair Salon' },
           { file: 'IMG_7930.jpeg', alt: 'Fresh haircut and grooming at Lawrenceville Hair Salon' },
-          { file: 'IMG_7973_still-2.jpeg', alt: 'Modern hair styling at Lawrenceville Hair Salon' },
-          { file: 'IMG_7973_still.jpeg', alt: 'Precision haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_8002.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_8003.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_8005.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
@@ -398,6 +408,13 @@
           { file: 'IMG_9516.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' },
           { file: 'IMG_9518.jpeg', alt: 'Professional haircut and styling at Lawrenceville Hair Salon' }
         ];
+
+        const seenFiles = new Set();
+        const files = rawFiles.filter((item) => {
+          if (seenFiles.has(item.file)) return false;
+          seenFiles.add(item.file);
+          return true;
+        });
 
         // Master ordered gallery (preserves original index for lightbox browsing)
         const orderedImages = files.map((item, index) => ({
@@ -420,21 +437,6 @@
             <img src="${item.src}" alt="${item.alt}" loading="eager">
           </a>
         `).join('');
-
-        galleryGrid.querySelectorAll('.gallery-item').forEach((link) => {
-          const img = link.querySelector('img');
-          if (img) {
-            img.addEventListener('error', () => {
-              console.warn('Gallery image failed to load:', img.src);
-              link.style.display = 'none';
-            }, { once: true });
-          }
-
-          link.addEventListener('click', (e) => {
-            e.preventDefault();
-            openLightbox(Number(link.dataset.index) || 0);
-          });
-        });
 
         let currentIndex = 0;
 
@@ -476,6 +478,14 @@
         }
 
         galleryGrid.querySelectorAll('.gallery-item').forEach((link) => {
+          const img = link.querySelector('img');
+          if (img) {
+            img.addEventListener('error', () => {
+              console.warn('Gallery image failed to load:', img.src);
+              link.style.display = 'none';
+            }, { once: true });
+          }
+
           link.addEventListener('click', (e) => {
             e.preventDefault();
             openLightbox(Number(link.dataset.index) || 0);
